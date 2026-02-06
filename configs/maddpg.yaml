@@ -1,0 +1,57 @@
+# MADDPG configuration for competitive multi-agent reinforcement learning
+
+# Environment configuration
+environment:
+  type: "competitive_cartpole"
+  max_episode_steps: 500
+  force_magnitude: 10.0
+  competitive_factor: 0.5
+
+# Agent configuration
+agents:
+  algorithm: "maddpg"
+  num_agents: 2
+  
+  # MADDPG-specific parameters
+  learning_rate_actor: 0.001
+  learning_rate_critic: 0.001
+  gamma: 0.99
+  tau: 0.005
+  buffer_size: 100000
+  batch_size: 256
+  
+  # Network architecture
+  hidden_sizes: [256, 256]
+  activation: "relu"
+  dropout: 0.0
+
+# Training configuration
+training:
+  num_episodes: 2000
+  eval_freq: 200
+  save_freq: 500
+  max_episode_length: 500
+
+# Evaluation configuration
+evaluation:
+  num_episodes: 100
+  eval_seeds: [42, 123, 456, 789, 999]
+
+# Logging configuration
+logging:
+  log_level: "INFO"
+  log_file: "outputs/training.log"
+  metrics_file: "outputs/metrics.json"
+
+# Device configuration
+device: null  # null for auto-detection, or specify "cuda", "mps", "cpu"
+
+# Random seed
+seed: 42
+
+# Output configuration
+output:
+  save_models: true
+  save_plots: true
+  save_videos: false
+  checkpoint_frequency: 100
